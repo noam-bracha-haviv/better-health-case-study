@@ -57,6 +57,7 @@ export default function LaptopPreview({ src, title, openLabel, href }) {
                 src={src}
                 title={title}
                 loading="lazy"
+                allow="autoplay"
                 style={{
                   width: `${CANVAS_WIDTH}px`,
                   height: `${CANVAS_HEIGHT}px`,

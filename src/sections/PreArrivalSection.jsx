@@ -5,30 +5,35 @@ import { asset } from '../utils/asset';
 import { LINKS } from '../data/links';
 import styles from './PreArrivalSection.module.css';
 
+const prefersReducedMotion =
+  typeof window !== 'undefined' &&
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 const moments = [
   {
     src: '/assets/prearrival/01-welcome.jpg',
     title: 'Prepare early',
     text: 'Wi-Fi details ready before the headset arrives.',
-    alt: 'Your headset is arriving soon: make sure you have your Wi-Fi details ready. Start the Wi-Fi guide',
+    alt: 'VR headset setup. Let’s get your Wi-Fi ready. Your headset needs your home Wi-Fi name and password. Get started',
   },
   {
     src: '/assets/prearrival/02-device.jpg',
     title: 'Choose device',
     text: 'iPhone, Android, Mac or Windows.',
-    alt: 'Which device do you have with you right now? iPhone, Android phone, Mac, Windows PC',
+    alt: 'Which device are you using? iPhone, Android phone, Mac, Windows PC',
   },
   {
-    src: '/assets/prearrival/03-step1.jpg',
+    src: '/assets/prearrival/03-step-motion.mp4',
+    poster: '/assets/prearrival/03-step-poster.jpg',
     title: 'Step by step',
-    text: 'One instruction per screen, with the device’s own UI.',
-    alt: 'Let’s find your Wi-Fi password together. First, open the Settings app on your iPhone',
+    text: 'Motion added where it helps make instructions easier to follow.',
+    alt: 'Animated step: tap the dots next to Password, confirm with Face ID, and the Wi-Fi password appears',
   },
   {
     src: '/assets/prearrival/04-ready.jpg',
     title: 'Ready',
     text: 'Confirmation, and details kept nearby.',
-    alt: 'Great! You’re ready. Keep your Wi-Fi details nearby for when your headset arrives',
+    alt: 'You’re all set. Keep your notes nearby. When your headset arrives, you’ll be ready to connect',
   },
 ];
 
@@ -41,7 +46,9 @@ export default function PreArrivalSection() {
         that helps members find their Wi-Fi name and password before the
         headset arrives. Members choose the device they have with them, iPhone,
         Android, Mac, or Windows, and follow one step at a time until they
-        have their details ready for setup.
+        have their details ready for setup. In the latest version, I
+        introduced motion to the steps where showing is clearer than telling,
+        like where to tap and what appears next.
       </p>
       <p>
         Beyond the Figma designs, I built an interactive, responsive prototype
@@ -56,7 +63,22 @@ export default function PreArrivalSection() {
         <ol className={styles.flow}>
           {moments.map((m, i) => (
             <li className={styles.step} key={m.src}>
-              <img className={styles.shot} src={asset(m.src)} alt={m.alt} loading="lazy" />
+              {m.poster ? (
+                <video
+                  className={styles.shot}
+                  src={asset(m.src)}
+                  poster={asset(m.poster)}
+                  aria-label={m.alt}
+                  role="img"
+                  autoPlay={!prefersReducedMotion}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                />
+              ) : (
+                <img className={styles.shot} src={asset(m.src)} alt={m.alt} loading="lazy" />
+              )}
               <span className={styles.stepTitle}>
                 <span className={styles.stepNum}>{String(i + 1).padStart(2, '0')}</span>
                 {m.title}
