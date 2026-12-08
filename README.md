@@ -1,13 +1,19 @@
-# Better Health — Case Study (local preview)
+# Better Health · Case study
 
-Built on the Nest in City case-study code (same React + Vite component system,
-tokens, SectionNav and galleries), with Better Health's own chapters and content.
+**Live:** https://better-health-case-study.vercel.app/
+
+My product design work at Better Health, a US digital health company that delivers VR-based care to adults 65+ at home.
+
+- **Chapter 01, at-home VR onboarding:** research, the existing journey, the pre-arrival guide (live in production), in-headset flows and developer handoff
+- **Chapter 02, website:** UX research behind the website redesign and new pages within an existing design system
+
+Currently designing a new companion app for patients.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev -- --port 5190
 ```
 
-- `src/sections/` — one file per section (Chapter 01: VR onboarding, Chapter 02: website & UI)
-- `src/data/navSections.js` — chapter / section order for the left navigation
-- `public/assets/` — web-size exports made from `../bh assent` (originals untouched)
-- `public/embeds/pre-arrival-guide.html` — local copy of the VR Pre-Arrival Guide
+[Portfolio](https://noam-bracha-haviv.github.io/new-portfolio/)
